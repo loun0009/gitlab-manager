@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { View, Button, StyleSheet } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useAuth } from '../src/provider/AuthProvider';
+import Login from "../src/component/Login";
 
 export default function HomeScreen() {
     const router = useRouter();
@@ -15,7 +16,7 @@ export default function HomeScreen() {
 
     return (
         <View style={styles.container}>
-            <Button title="Login with GitLab" onPress={login} />
+            <Login />
         </View>
     );
 }
