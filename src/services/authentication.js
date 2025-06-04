@@ -1,4 +1,5 @@
 import { config, discovery } from '../../config';
+import axios from 'axios';
 
 export async function getAccessToken(code, codeVerifier) {
     const tokenRequestBody = {
@@ -22,4 +23,24 @@ export async function getAccessToken(code, codeVerifier) {
     }
 
     return await response.json();
+}
+
+export async function getAccessTokenFromRefreshToken(refreshToken, config) {
+    const params = new URLSearchParams();
+    params.append('client_id', config.clientId);
+    params.append('grant_type', 'refresh_token');
+    params.append('refresh_token', refreshToken);
+
+    try {
+        const response = await axios.post(config.tokenEndpoint, params.toString(), {
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+            },
+        });
+
+        return response.data;
+    } catch (error) {
+        console.error('Erreur getAccessTokenFromRefreshToken:', error.response?.data || error.message);
+        throw error;
+    }
 }

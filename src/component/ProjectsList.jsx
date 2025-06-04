@@ -27,7 +27,8 @@ const styles = StyleSheet.create({
         padding: 15,
         borderWidth: 1,
         borderBottomColor: 'white',
-        borderRadius: 20
+        borderRadius: 20,
+        marginBottom: 10,
     },
     name: {
         fontWeight: 'bold',

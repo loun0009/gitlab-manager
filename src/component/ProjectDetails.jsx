@@ -1,32 +1,41 @@
 import React from 'react';
-import { View, Text, StyleSheet, ScrollView } from 'react-native';
+import { View, Text, StyleSheet, Linking, TouchableOpacity } from 'react-native';
 
 export default function ProjectDetails({ project }) {
-    if (!project) return null;
-
     return (
-        <ScrollView style={styles.container}>
+        <View style={styles.container}>
             <Text style={styles.title}>{project.name}</Text>
-            <Text style={styles.text}>Description : {project.description || 'Aucune'}</Text>
-            <Text style={styles.text}>Last activity : {project.last_activity_at}</Text>
-        </ScrollView>
+            <Text style={styles.namespace}>Namespace: {project.namespace?.full_path}</Text>
+            <Text>Description: {project.description || 'Aucune description'}</Text>
+            <Text>Visibilité: {project.visibility}</Text>
+            <Text>Étoiles: {project.star_count}</Text>
+            <Text>Forks: {project.forks_count}</Text>
+
+            {project.web_url && (
+                <TouchableOpacity onPress={() => Linking.openURL(project.web_url)}>
+                    <Text style={styles.link}>Voir sur GitLab</Text>
+                </TouchableOpacity>
+            )}
+        </View>
     );
 }
 
 const styles = StyleSheet.create({
     container: {
-        padding: 16,
+        paddingVertical: 10,
     },
     title: {
         fontSize: 22,
         fontWeight: 'bold',
+        marginBottom: 6,
     },
-    subtitle: {
-        marginVertical: 4,
-        fontSize: 16,
+    namespace: {
+        fontStyle: 'italic',
+        marginBottom: 8,
     },
-    text: {
-        marginTop: 6,
-        fontSize: 14,
+    link: {
+        color: 'blue',
+        marginTop: 12,
+        textDecorationLine: 'underline',
     },
 });
