@@ -33,5 +33,22 @@ export async function getProjects(accessToken, page = 1, perPage = 10) {
     return { projects, totalPages };
 }
 
+export async function getProjectDetails(accessToken, id) {
+    const response = await fetch(
+        `https://iut-info.univ-reims.fr/gitlab/api/v4/projects/${id}`,
+        {
+            headers: {
+                Authorization: `Bearer ${accessToken}`,
+            },
+        }
+    );
+
+    if (!response.ok) {
+        throw new Error('Erreur lors de la récupération des détails du projet');
+    }
+
+    return await response.json();
+}
+
 
 
