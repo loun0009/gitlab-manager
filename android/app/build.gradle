@@ -87,9 +87,9 @@ android {
     buildToolsVersion rootProject.ext.buildToolsVersion
     compileSdk rootProject.ext.compileSdkVersion
 
-    namespace 'com.anonymous.mr605gitlabmanager'
+    namespace 'com.anonymous.gitlabmanager'
     defaultConfig {
-        applicationId 'com.anonymous.mr605gitlabmanager'
+        applicationId 'com.anonymous.gitlabmanager'
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1

@@ -1,4 +1,4 @@
-package com.anonymous.mr605gitlabmanager
+package com.anonymous.gitlabmanager
 
 import android.app.Application
 import android.content.res.Configuration

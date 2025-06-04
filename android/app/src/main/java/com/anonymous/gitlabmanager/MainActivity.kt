@@ -1,4 +1,4 @@
-package com.anonymous.mr605gitlabmanager
+package com.anonymous.gitlabmanager
 import expo.modules.splashscreen.SplashScreenManager
 
 import android.os.Build
