@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, Button, StyleSheet } from 'react-native';
+import { View, Text, Button, StyleSheet,Image } from 'react-native';
 import { useAuth } from '../provider/AuthProvider';
 
 export default function Title() {
@@ -7,9 +7,14 @@ export default function Title() {
 
     return (
         <View style={styles.container}>
+            <Image
+                source={{ uri: 'https://about.gitlab.com/images/press/logo/png/gitlab-logo-500.png' }}
+                style={styles.logo}
+                resizeMode="contain"
+            />
             <Text style={styles.title}>GitLab Manager</Text>
             {isAuthenticated && (
-                <Button title="Déconnexion" onPress={logout} />
+                <Button title="Déconnexion" onPress={logout} color={"#C06EFF"} />
             )}
         </View>
     );
@@ -17,8 +22,9 @@ export default function Title() {
 
 const styles = StyleSheet.create({
     container: {
-        padding: 15,
-        backgroundColor: 'black',
+        padding: 10,
+        marginTop: 10,
+        backgroundColor: '#501DAF',
         flexDirection: 'row',
         justifyContent: 'space-between',
         alignItems: 'center',
@@ -27,4 +33,7 @@ const styles = StyleSheet.create({
         fontSize: 20,
         color: 'white',
     },
+    button: {
+        backgroundColor: 'white',
+    }
 });

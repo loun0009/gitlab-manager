@@ -21,12 +21,13 @@ export default function ProjectsList({ projects }) {
 
 const styles = StyleSheet.create({
     list: {
-        paddingVertical: 10,
+        padding: 10,
     },
     item: {
-        padding: 12,
-        borderBottomWidth: 1,
+        padding: 15,
+        borderWidth: 1,
         borderBottomColor: 'white',
+        borderRadius: 20
     },
     name: {
         fontWeight: 'bold',

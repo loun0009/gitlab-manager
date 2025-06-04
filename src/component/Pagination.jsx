@@ -5,14 +5,16 @@ export default function Pagination({ currentPage, totalPages, onPageChange }) {
     return (
         <View style={styles.container}>
             <Button
-                title="Précédent"
+                title="<"
                 onPress={() => onPageChange(Math.max(1, currentPage - 1))}
                 disabled={currentPage === 1}
+                color={"#C06EFF"}
             />
             <Button
-                title="Suivant"
+                title=">"
                 onPress={() => onPageChange(Math.min(totalPages, currentPage + 1))}
                 disabled={currentPage === totalPages}
+                color={"#C06EFF"}
             />
         </View>
     );
@@ -23,5 +25,6 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         justifyContent: 'space-between',
         paddingVertical: 10,
+        paddingBottom: 60,
     },
 });
