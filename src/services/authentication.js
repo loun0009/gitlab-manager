@@ -1,20 +1,20 @@
-import { config } from '../../config';
+import { config, discovery } from '../../config';
 
 export async function getAccessToken(code, codeVerifier) {
-    const body = new URLSearchParams({
+    const tokenRequestBody = {
+        client_id: config.clientId,
         grant_type: 'authorization_code',
         code,
         redirect_uri: config.redirectUri,
-        client_id: config.clientId,
         code_verifier: codeVerifier,
-    });
+    };
 
-    const response = await fetch(config.discovery.tokenEndpoint, {
+    const response = await fetch(discovery.tokenEndpoint, {
         method: 'POST',
         headers: {
             'Content-Type': 'application/x-www-form-urlencoded',
         },
-        body: body.toString(),
+        body: new URLSearchParams(tokenRequestBody).toString(),
     });
 
     if (!response.ok) {

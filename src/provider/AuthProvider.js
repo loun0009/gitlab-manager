@@ -1,34 +1,34 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import * as AuthSession from 'expo-auth-session';
+import * as WebBrowser from 'expo-web-browser';
 import { config, discovery } from '../../config';
 import { getAccessToken } from '../services/authentication';
+
+WebBrowser.maybeCompleteAuthSession();
 
 const AuthContext = createContext();
 
 export function AuthProvider({ children }) {
     const [accessToken, setAccessToken] = useState(null);
-    const [isAuthenticated, setIsAuthenticated] = useState(false);
 
-    const [request, response, promptAsync] = AuthSession.useAuthRequest(
-        {
-            clientId: config.clientId,
-            scopes: config.scopes,
-            redirectUri: config.redirectUri,
-            usePKCE: true,
-        },
-        discovery
-    );
+    const [request, response, promptAsync] = AuthSession.useAuthRequest(config, discovery);
 
-    // Déclenche l'échange du code contre le jeton d'accès
+    const login = () => {
+        promptAsync();
+    };
+
+    const logout = () => {
+        setAccessToken(null);
+    };
+
     useEffect(() => {
         const fetchToken = async () => {
             if (response?.type === 'success') {
                 const { code } = response.params;
 
                 try {
-                    const tokenData = await getAccessToken(code, request.codeVerifier);
-                    setAccessToken(tokenData.access_token);
-                    setIsAuthenticated(true);
+                    const tokenResponse = await getAccessToken(code, request.codeVerifier);
+                    setAccessToken(tokenResponse.access_token);
                 } catch (error) {
                     console.error('Erreur récupération access token :', error);
                 }
@@ -38,22 +38,15 @@ export function AuthProvider({ children }) {
         fetchToken();
     }, [response]);
 
-    const login = () => {
-        promptAsync();
-    };
-
-    const logout = () => {
-        setAccessToken(null);
-        setIsAuthenticated(false);
-    };
+    const isAuthenticated = !!accessToken;
 
     return (
-        <AuthContext.Provider value={{ login, logout, isAuthenticated, accessToken }}>
+        <AuthContext.Provider
+            value={{ login, logout, accessToken, isAuthenticated }}
+        >
             {children}
         </AuthContext.Provider>
     );
 }
 
-export function useAuth() {
-    return useContext(AuthContext);
-}
+export const useAuth = () => useContext(AuthContext);
