@@ -25,6 +25,6 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         justifyContent: 'space-between',
         paddingVertical: 10,
-        paddingBottom: 60,
+        paddingBottom: 30,
     },
 });

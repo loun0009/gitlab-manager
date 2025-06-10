@@ -23,7 +23,7 @@ export default function Title() {
 const styles = StyleSheet.create({
     container: {
         padding: 10,
-        marginTop: 10,
+        marginTop: 6,
         backgroundColor: '#501DAF',
         flexDirection: 'row',
         justifyContent: 'space-between',
