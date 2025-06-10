@@ -35,5 +35,9 @@ const styles = StyleSheet.create({
     },
     button: {
         backgroundColor: 'white',
+    },
+    logo: {
+        width: 50,
+        height: 50,
     }
 });
