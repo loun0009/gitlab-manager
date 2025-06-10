@@ -33,12 +33,12 @@ export default function ProjectsScreen() {
 const styles = StyleSheet.create({
     safeArea: {
         flex: 1,
-        backgroundColor: '#fff', // couleur de fond cohérente
+        backgroundColor: 'white',
     },
     container: {
         flex: 1,
-        paddingHorizontal: 16,
-        paddingTop: 16,
+        paddingHorizontal: 10,
+        paddingTop: 6,
     },
     loader: {
         marginTop: 20,
