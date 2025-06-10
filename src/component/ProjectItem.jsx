@@ -1,13 +1,22 @@
 import React from 'react';
-import { Text, StyleSheet, TouchableOpacity } from 'react-native';
+import { Pressable, Text, StyleSheet } from 'react-native';
 import PropTypes from 'prop-types';
+import { useRouter } from 'expo-router';
 
-export default function ProjectItem({ project, onPress }) {
+export default function ProjectItem({ project }) {
+    const router = useRouter();
+
+    const goToDetails = () => {
+        router.push(`/detail/${project.id}`);
+    };
+
     return (
-        <TouchableOpacity style={styles.container} onPress={() => onPress(project.id)}>
+        <Pressable onPress={goToDetails} style={styles.item}>
             <Text style={styles.name}>{project.name}</Text>
-            <Text style={styles.description} numberOfLines={2}>{project.description || 'Pas de description'}</Text>
-        </TouchableOpacity>
+            <Text style={styles.description} numberOfLines={2}>
+                {project.description || 'Pas de description'}
+            </Text>
+        </Pressable>
     );
 }
 
@@ -17,21 +26,20 @@ ProjectItem.propTypes = {
         name: PropTypes.string.isRequired,
         description: PropTypes.string,
     }).isRequired,
-    onPress: PropTypes.func.isRequired,
 };
 
 const styles = StyleSheet.create({
-    container: {
-        padding: 12,
-        borderBottomColor: '#ccc',
+    item: {
+        padding: 16,
         borderBottomWidth: 1,
+        borderBottomColor: '#ddd',
     },
     name: {
+        fontSize: 18,
         fontWeight: 'bold',
-        fontSize: 16,
     },
     description: {
+        fontSize: 14,
         color: '#666',
-        marginTop: 4,
     },
 });
