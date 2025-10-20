@@ -1,5 +1,5 @@
 export const config = {
-    clientId: "abcb4ce7ea8824384faf770f8a1ba57d5871d1191e1621a7532cdb534dfa7101",
+    clientId: "xxxx", // Remplacez par votre client ID sur GitLab
     scopes: ["api"],
     redirectUri: "gitlabmanager://",
     usePKCE: true,
