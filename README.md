@@ -1,50 +1,67 @@
-# Welcome to your Expo app 👋
+README du projet — gitlab-manager
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Ce dépôt contient une application mobile créée avec Expo (React Native + Expo Router) qui permet de consulter et gérer des projets GitLab via l'API GitLab.
 
-## Get started
 
-1. Install dependencies
 
-   ```bash
-   npm install
-   ```
+Installation
+------------
 
-2. Start the app
+1. Installer les dépendances
 
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```powershell
+npm install
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
 
-## Learn more
 
-To learn more about developing your project with Expo, look at the following resources:
+Exécution
+---------
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+1. Lancer le serveur de développement
 
-## Join the community
+```powershell
+npx expo start
+```
 
-Join our community of developers creating universal apps.
+2. Options d'exécution
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- Ouvrir dans un émulateur Android (Android Studio)
+- Ouvrir dans un simulateur iOS (Xcode) — macOS uniquement
+- Ouvrir dans Expo Go sur un appareil physique
+
+Scripts utiles (depuis la racine du projet)
+
+- npm run start — démarre Expo (alias npx expo start)
+- npm run android — lance l'app sur un appareil Android connecté ou un émulateur
+- npm run ios — lance l'app sur un simulateur iOS (macOS uniquement)
+- npm run web — lance la version web (React Native for Web)
+- npm run lint — exécute ESLint
+
+Configuration OAuth GitLab
+-------------------------
+
+L'application utilise OAuth (PKCE) pour s'authentifier auprès de GitLab. Avant d'utiliser l'authentification, créez une application OAuth sur votre instance GitLab :
+
+1. Dans GitLab : Settings → Applications
+2. Définissez un nom, une redirection (redirect URI) et choisissez les scopes requis (par ex. api, read_user)
+3. Pour Expo en développement, utilisez un redirect URI selon expo-auth-session / expo-router (par ex. exp://... ou votre scheme configuré)
+
+Variables et configuration locale
+- Si vous avez des variables d'environnement (client id, base url GitLab), configurez-les dans un fichier local ou via le gestionnaire de secrets de votre système. Le projet actuel lit la configuration depuis le code (rechercher `expo-constants` / `expo-auth-session` usages).
+
+Structure du projet (aperçu)
+---------------------------
+
+La structure principale du projet est :
+
+- app/ — pages et routing (file-based routing)
+- src/ — composants, hooks, providers et services
+  - src/component — composants UI (Login, ProjectsList, ProjectItem, ProjectDetails, Pagination, Title...)
+  - src/hook — hooks personnalisés (useProjects, useProjectDetails)
+  - src/provider — providers (AuthProvider, UserProvider)
+  - src/services — appels API (authentication.js, projects.jsx)
+- assets/ — images, polices
+- android/ios — dossiers natifs (builds Android / iOS)
+- package.json — dépendances et scripts
+
