@@ -1,6 +1,7 @@
+import React from 'react';
+import {Text, StyleSheet, ScrollView, View, TouchableOpacity, Linking, SafeAreaView} from 'react-native';
 import { FontAwesome5, MaterialCommunityIcons } from "@expo/vector-icons";
 import { useNavigation } from '@react-navigation/native';
-import { Linking, SafeAreaView, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
 export default function ProjectDetails({ project }) {
     const navigation = useNavigation();
@@ -195,72 +196,55 @@ export default function ProjectDetails({ project }) {
 };
 
 const styles = StyleSheet.create({
-    safeArea: {
-        flex: 1,
-        backgroundColor: '#F6F7FB',
-    },
     container: {
-        backgroundColor: 'transparent',
-    },
-    contentContainer: {
-        paddingBottom: 24,
+        backgroundColor: 'white',
     },
     header: {
-        paddingVertical: 20,
-        paddingHorizontal: 16,
+        padding: 24,
         backgroundColor: '#501DAF',
         position: 'relative',
-        borderBottomLeftRadius: 12,
-        borderBottomRightRadius: 12,
-    },
-    headerCenter: {
-        alignItems: 'center',
-        justifyContent: 'center',
-        paddingTop: 6,
     },
     projectName: {
-        fontSize: 20,
-        fontWeight: '700',
+        fontSize: 24,
+        fontWeight: 'bold',
         color: 'white',
         marginBottom: 4,
         textAlign: 'center',
     },
     namespace: {
-        fontSize: 13,
+        fontSize: 16,
         color: '#E1E1FF',
         textAlign: 'center',
     },
     backButton: {
         position: 'absolute',
-        left: 12,
-        top: 18,
+        left: 16,
+        top: 24,
         padding: 8,
         zIndex: 10,
-        backgroundColor: 'rgba(0,0,0,0.12)',
-        borderRadius: 20,
     },
     section: {
-        backgroundColor: '#fff',
+        backgroundColor: 'white',
         marginBottom: 16,
         padding: 16,
-        borderRadius: 10,
+        borderRadius: 8,
         marginHorizontal: 16,
         shadowColor: 'black',
-        shadowOffset: { width: 0, height: 6 },
-        shadowOpacity: 0.06,
-        shadowRadius: 12,
-        elevation: 3,
+        shadowOffset: { width: 0, height: 1 },
+        shadowOpacity: 0.05,
+        shadowRadius: 2,
+        elevation: 2,
     },
     sectionTitle: {
-        fontSize: 16,
-        fontWeight: '700',
-        color: '#111',
-        marginBottom: 12,
+        fontSize: 18,
+        fontWeight: 'bold',
+        color: '#333',
+        marginBottom: 16,
     },
     description: {
-        fontSize: 15,
+        fontSize: 16,
         color: '#666',
-        lineHeight: 22,
+        lineHeight: 24,
     },
     statsRow: {
         flexDirection: 'row',
@@ -270,20 +254,19 @@ const styles = StyleSheet.create({
     },
     statItem: {
         flex: 1,
-        padding: 14,
+        padding: 16,
         alignItems: 'center',
-        borderRadius: 10,
-        marginHorizontal: 6,
-        backgroundColor: '#fff',
+        borderRadius: 8,
+        marginHorizontal: 4,
         shadowColor: "black",
-        shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.04,
-        shadowRadius: 8,
+        shadowOffset: { width: 0, height: 1 },
+        shadowOpacity: 0.05,
+        shadowRadius: 2,
         elevation: 2,
     },
     statValue: {
-        fontSize: 16,
-        fontWeight: '700',
+        fontSize: 18,
+        fontWeight: 'bold',
         color: '#333',
         marginTop: 8,
     },
@@ -303,7 +286,7 @@ const styles = StyleSheet.create({
     infoLabel: {
         fontSize: 14,
         color: '#666',
-        width: 120,
+        width: 100,
     },
     infoValue: {
         fontSize: 14,
@@ -314,46 +297,44 @@ const styles = StyleSheet.create({
         backgroundColor: '#ECEFF1',
         paddingHorizontal: 12,
         paddingVertical: 6,
-        borderRadius: 6,
+        borderRadius: 4,
         alignSelf: 'flex-start',
         marginTop: 8,
     },
     badgeText: {
         fontSize: 12,
         color: '#546E7A',
-        fontWeight: '600',
+        fontWeight: '500',
     },
     topicsContainer: {
         flexDirection: 'row',
         flexWrap: 'wrap',
     },
     topicBadge: {
-        backgroundColor: '#F1EEFF',
+        backgroundColor: '#E3F2FD',
         paddingHorizontal: 12,
         paddingVertical: 6,
         borderRadius: 16,
         marginRight: 8,
         marginBottom: 8,
-        borderWidth: 1,
-        borderColor: '#E6E0FF',
     },
     topicText: {
         fontSize: 12,
-        color: '#5B2DFF',
+        color: '#1976D2',
     },
     linkButton: {
-        backgroundColor: '#5B2DFF',
+        backgroundColor: '#FC6D26',
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'center',
         paddingVertical: 12,
-        borderRadius: 10,
+        borderRadius: 8,
         marginBottom: 12,
     },
     linkButtonText: {
         color: 'white',
-        fontSize: 15,
-        fontWeight: '600',
+        fontSize: 16,
+        fontWeight: '500',
         marginLeft: 8,
     },
     statusContainer: {
